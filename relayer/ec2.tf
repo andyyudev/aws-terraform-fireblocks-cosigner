@@ -21,6 +21,10 @@ data "aws_ami" "ubuntu_2204" {
     name   = "root-device-type"
     values = ["ebs"]
   }
+  filter {
+    name   = "state"
+    values = ["available"]
+  }
 }
 
 resource "aws_instance" "relayer-server-mainnet-0" {
